@@ -6,6 +6,40 @@ output-format changes bump the whole number.
 The `_EN` build carries the same version number as the Chinese build it was made
 from; only user-facing text differs.
 
+## V2.6 — 2026-11-30
+
+### Changed
+- **A new game resets on its first serve.** Before, the previous game's score
+  (say 11:8) stayed on the board until the new game's first point landed, then
+  jumped straight to 1:0. Now the points reset when the next game's first serve
+  is tagged, and "Game N" in the interface moves on at the same moment.
+- In the film the reset is placed on the cut itself: the moment the picture
+  jumps to the new game, the board already reads 0:0 (or the handicap start).
+  Highlight clips follow, using their own wider padding, so a clip of a new
+  game's first rally opens on the new game's score.
+- Games won still goes up on the point that ends the game. No serve follows the
+  last game, so the final score holds to the end of the film as before. A
+  missed serve tag falls back to the old behaviour (reset on the next point).
+
+### Added
+- **Output file name step.** Pressing the render button asks for the file name
+  first. The box is prefilled with the usual `<video>.cut.mp4` and can be
+  edited; Enter starts the render, Esc cancels. A missing `.mp4` is added, the
+  name used last is offered next time, and highlight clips, the reel and the
+  saved tags file all follow the chosen name.
+- An existing file with the chosen name is flagged before it is overwritten.
+
+### Fixed
+- The output can no longer share the source video's name. ffmpeg runs with
+  `-y`, so that would overwrite the original footage while reading it. Blocked
+  in the interface and for `-o` on the command line.
+- An apostrophe in the file name broke the ffmpeg filter graph.
+
+### Unchanged
+- Outside game changes, scoring, cut plans, stats and highlight ranges are
+  identical to V2.5 across 600 randomized matches; a match with no game change
+  produces a character-identical scoreboard file.
+
 ## V2.5 — 2026-09-20
 
 ### Fixed

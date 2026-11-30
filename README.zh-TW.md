@@ -50,7 +50,7 @@ Windows 有更簡單的方法，見下方「**Windows：點兩下 `ttcut.bat`**�
 ## 快速上手
 
 ```bash
-python3 ttcut_v2_5.py
+python3 ttcut_v2_6.py
 ```
 
 它會在 `127.0.0.1` 開一個本機服務並打開瀏覽器。接著：
@@ -59,15 +59,15 @@ python3 ttcut_v2_5.py
 2. 填兩位選手的名字，選誰先發球。
 3. 一邊播一邊標：發球觸拍的瞬間按 `S`，分數結束時按 `A` 或 `B`。
 4. 想要片尾統計看板就勾 **數據統計**，想另外產出精彩球片段就勾 **精彩好球**。
-5. 按 **製作成片**。成品會放在來源影片旁邊，檔名是 `<原檔名>.cut.mp4`。
+5. 按 **製作成片**，先確認輸出檔名：框裡預設是 `<原檔名>.cut.mp4`，可以直接改，按 Enter 開始。成品會放在來源影片旁邊。
 
-標記會同時存成 `<原檔名>.tags.json` 放在成片旁邊，之後要換參數重算，讀回來就好，不必重標。
+標記會同時存成 `<成片檔名>.tags.json` 放在成片旁邊，之後要換參數重算，讀回來就好，不必重標。
 
 ### Windows：點兩下 `ttcut.bat`
 
 不想打指令的話，啟動器會幫你檢查環境、直接啟動。
 
-1. 下載這個 repo（**Code → Download ZIP**）並解壓縮。啟動器會自動開資料夾裡最新的版本，舊版留著也沒關係。也可以不下載整包，只把 `ttcut.bat` 和 `ttcut_v2_5.py` 放進同一個資料夾。
+1. 下載這個 repo（**Code → Download ZIP**）並解壓縮。啟動器會自動開資料夾裡最新的版本，舊版留著也沒關係。也可以不下載整包，只把 `ttcut.bat` 和 `ttcut_v2_6.py` 放進同一個資料夾。
 2. 把 `ffmpeg.exe` 和 `ffprobe.exe` 放進同一個資料夾：到 [gyan.dev](https://www.gyan.dev/ffmpeg/builds/) 下載 **ffmpeg-release-essentials.zip**，兩個都在裡面的 `bin` 資料夾。
 3. 點兩下 **`ttcut.bat`** 開中文版，點 **`ttcut_EN.bat`** 開英文版，瀏覽器就會打開標記介面。
 4. 使用期間讓那個黑色視窗開著，關掉它 ttcut 就會結束。
@@ -109,6 +109,8 @@ python3 ttcut_v2_5.py
 
 換發球是推導出來的，不用標：兩球換一次，deuce 之後每球換，新的一局由另一位先發。讓分的起始分不計入輪次，因為那幾分並沒有真的打。
 
+換局也不用標。一局打完，局數當下 +1，該局的終場比分（例如 11:8）先留在畫面上；等你標了下一局的第一個發球，比分才歸零，成片裡則是畫面一切到新的一局就已經歸零。最後一局後面沒有發球，所以終場比分會一路留到片尾。`N` 是留給沒打完就換局的情況用的。
+
 ## 數據統計看板
 
 勾選 **數據統計** 之後，片尾會把最後一格畫面凍結住（預設 1 秒，可調），在中央疊上看板。角落的計分板會在此時收掉，把畫面讓出來；音軌同步補上等長的靜音，聲音和畫面長度不會對不上。
@@ -141,6 +143,8 @@ IMG_1496.cut-3.mp4
 IMG_1496.cut-highlights.mp4   全部接起來的合輯
 ```
 
+製作前如果改了輸出檔名，片段會跟著改：成片叫 `決賽.mp4`，片段就是 `決賽-1.mp4`、`決賽-highlights.mp4`。
+
 片段從得分前**最後一次發球**算起。中間的重發不算——那是沒打起來的球，放進去只會拖長片段。
 
 片段的前後留白跟成片分開設定，因為兩者要的不一樣：成片要剪得緊，單獨上傳的片段則需要前面看得到準備動作、後面留得到反應。預設是發球前 1.5 秒、得分後 2.5 秒。
@@ -162,9 +166,9 @@ IMG_1496.cut-highlights.mp4   全部接起來的合輯
 不想開介面、只想重算時用：
 
 ```bash
-python3 ttcut_v2_5.py match.tags.json match.MOV
-python3 ttcut_v2_5.py match.tags.json match.MOV --quality max --stats --stats-hold 3
-python3 ttcut_v2_5.py match.tags.json match.MOV --dry-run      # 只印剪接表，不算圖
+python3 ttcut_v2_6.py match.tags.json match.MOV
+python3 ttcut_v2_6.py match.tags.json match.MOV --quality max --stats --stats-hold 3
+python3 ttcut_v2_6.py match.tags.json match.MOV --dry-run      # 只印剪接表，不算圖
 ```
 
 | 參數 | 預設 | 說明 |
@@ -232,8 +236,8 @@ python3 ttcut_v2_5.py match.tags.json match.MOV --dry-run      # 只印剪接表
 
 | 檔案 | 用途 |
 | --- | --- |
-| `ttcut_v2_5.py` | 主程式，繁體中文介面 |
-| `ttcut_v2_5_EN.py` | 主程式，英文介面 |
+| `ttcut_v2_6.py` | 主程式，繁體中文介面 |
+| `ttcut_v2_6_EN.py` | 主程式，英文介面 |
 | `ttcut.bat` | Windows 啟動器，開中文版（見「快速上手」裡的 Windows 一節） |
 | `ttcut_EN.bat` | Windows 啟動器，開英文版 |
 

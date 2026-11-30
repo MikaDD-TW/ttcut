@@ -51,7 +51,7 @@ On Windows there is an easier way to get going: see **Windows: double-click `ttc
 ## Quick start
 
 ```bash
-python3 ttcut_v2_5.py
+python3 ttcut_v2_6.py
 ```
 
 That starts a local server on `127.0.0.1` and opens your browser. Then:
@@ -60,15 +60,15 @@ That starts a local server on `127.0.0.1` and opens your browser. Then:
 2. Type the two player names and pick who serves first.
 3. Play, and tag: `S` the instant the ball leaves the bat on a serve, `A` or `B` when the point is won.
 4. Tick **Stats board** for the summary card, **Highlights** to also export the starred rallies.
-5. **Render video.** The output lands next to your source as `<name>.cut.mp4`.
+5. **Render video**, then confirm the output file name: the box is prefilled with `<name>.cut.mp4` and you can change it; press Enter to start. The output lands next to your source.
 
-Your tags are saved alongside the output as `<name>.tags.json`, so you can reload and re-render with different settings without tagging again.
+Your tags are saved alongside the output as `<output name>.tags.json`, so you can reload and re-render with different settings without tagging again.
 
 ### Windows: double-click `ttcut_EN.bat`
 
 If you'd rather not type commands, the launcher checks your setup and starts ttcut for you.
 
-1. Download this repository (**Code → Download ZIP**) and extract it. The launcher starts the newest version in the folder, so the older files can stay. Or skip the ZIP and put just `ttcut_EN.bat` and `ttcut_v2_5_EN.py` in a folder.
+1. Download this repository (**Code → Download ZIP**) and extract it. The launcher starts the newest version in the folder, so the older files can stay. Or skip the ZIP and put just `ttcut_EN.bat` and `ttcut_v2_6_EN.py` in a folder.
 2. Put `ffmpeg.exe` and `ffprobe.exe` in the same folder. Both are in the `bin` folder of **ffmpeg-release-essentials.zip** from [gyan.dev](https://www.gyan.dev/ffmpeg/builds/).
 3. Double-click **`ttcut_EN.bat`** for English, or **`ttcut.bat`** for Chinese. Your browser opens on the tagging interface.
 4. Leave the black console window open while you work. Closing it shuts ttcut down.
@@ -110,6 +110,8 @@ Click any event in the list to jump to it; click `×` to delete it.
 
 Serve rotation is derived, not tagged: two serves each, one each at deuce, and the other player starts each new game. Handicap points don't shift the rotation, because they weren't played.
 
+Game changes are derived too. When a game ends, games won goes up at once and the final score (say 11:8) stays on screen; the points reset when you tag the first serve of the next game, and in the film the board is already reset the moment the picture cuts to the new game. No serve follows the last game, so its final score holds to the end. `N` is there for a game that is abandoned before it finishes.
+
 ## The stats board
 
 Tick **Stats board** and the last frame is held (1 second by default, adjustable) with a summary drawn over it. The corner scoreboard steps aside for it, and the audio is padded with silence so picture and sound stay the same length.
@@ -142,6 +144,8 @@ IMG_1496.cut-3.mp4
 IMG_1496.cut-highlights.mp4   all of them back to back
 ```
 
+If you change the output file name before rendering, the clips follow it: a film named `final.mp4` gets `final-1.mp4` and `final-highlights.mp4`.
+
 A clip runs from **the last serve** before the point to the point itself. Lets in between are left out — those are rallies that never got going, and including them only pads the clip.
 
 Clip padding is set separately from the film's, because the jobs are different: the film wants tight cuts, while a clip posted on its own wants the wind-up at the front and the reaction at the end. The defaults are 1.5s before the serve and 2.5s after the point.
@@ -163,9 +167,9 @@ If **Highlights** is ticked but nothing is starred, the sidebar says so in amber
 For re-rendering without opening the UI:
 
 ```bash
-python3 ttcut_v2_5.py match.tags.json match.MOV
-python3 ttcut_v2_5.py match.tags.json match.MOV --quality max --stats --stats-hold 3
-python3 ttcut_v2_5.py match.tags.json match.MOV --dry-run      # print the cut list, render nothing
+python3 ttcut_v2_6.py match.tags.json match.MOV
+python3 ttcut_v2_6.py match.tags.json match.MOV --quality max --stats --stats-hold 3
+python3 ttcut_v2_6.py match.tags.json match.MOV --dry-run      # print the cut list, render nothing
 ```
 
 | Flag | Default | Notes |
@@ -233,8 +237,8 @@ Files from older versions load fine; missing blocks fall back to defaults.
 
 | File | What it is |
 | --- | --- |
-| `ttcut_v2_5.py` | the tool, Traditional Chinese interface |
-| `ttcut_v2_5_EN.py` | the tool, English interface |
+| `ttcut_v2_6.py` | the tool, Traditional Chinese interface |
+| `ttcut_v2_6_EN.py` | the tool, English interface |
 | `ttcut.bat` | Windows launcher, Chinese interface (see **Windows** under Quick start) |
 | `ttcut_EN.bat` | Windows launcher, English interface |
 
