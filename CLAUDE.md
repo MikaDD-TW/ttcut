@@ -27,6 +27,15 @@ python3 -W ignore -m unittest           # 約 15 秒；有 ffmpeg 才會跑實�
 3. `CHANGELOG.md` 最上面加一節（英文，照現有的 Changed／Added／Fixed／Unchanged）。
 4. `README.md` 和 `README.zh-TW.md` 裡的檔名與指令換成新版號，兩份內容要對得上。
 5. 影響計分、剪接的改動，先補一個會失敗的測試再改程式。
+6. 推上 `main` 之後建立 Release（以 V2.7 為例）。標籤和標題都用小寫 `v2.7`，說明貼 `CHANGELOG.md` 的那一節，附上六個檔案：
+
+```
+awk '/^## V2\.7 /{f=1;next} /^## /{f=0} f' CHANGELOG.md > /tmp/notes.md
+gh release create v2.7 --target main --title v2.7 --latest --notes-file /tmp/notes.md \
+  ttcut_v2_7.py ttcut_v2_7_EN.py ttcut.bat ttcut_EN.bat README.md README.zh-TW.md
+```
+
+7. 要從根目錄刪掉舊版檔案時，先確認那一版的 Release 有附上，下載回來比對 sha256 一致才刪。
 
 推上 GitHub、刪舊版檔案之前先問 Mika。
 
