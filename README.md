@@ -244,7 +244,7 @@ Files from older versions load fine; missing blocks fall back to defaults.
 
 `src/`, `tests/`, `build.py` and `CLAUDE.md` are for development; the tool runs without them. Both builds are generated from `src/ttcut.src.py`.
 
-The `v2_2` and `v2_3` files are older versions kept for reference; you only need the newest.
+You only need the newest version. Older ones are on the [Releases](https://github.com/MikaDD-TW/ttcut/releases) page; `v2_3` is still here for reference.
 
 The two are verified to produce identical scoring, cut planning, and stats. Both keep CJK-capable fonts for the burned-in names, so a tags file with Chinese player names renders correctly in either build.
 

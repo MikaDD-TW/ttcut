@@ -243,7 +243,7 @@ python3 ttcut_v2_6.py match.tags.json match.MOV --dry-run      # 只印剪接表
 
 `src/`、`tests/`、`build.py`、`CLAUDE.md` 是開發用的，執行時用不到。兩個語言版本都由 `src/ttcut.src.py` 產生。
 
-repo 裡的 `v2_2`、`v2_3` 是舊版，留著供參考，只要下載最新版就好。
+只要下載最新版就好。舊版在 [Releases](https://github.com/MikaDD-TW/ttcut/releases) 頁面；`v2_3` 暫時還留在這裡供參考。
 
 兩份已驗證計分、剪接規劃與統計數字完全一致。兩份都保留支援中日韓的字型，所以標記檔裡放中文選手名，在英文版一樣顯示正常。
 
