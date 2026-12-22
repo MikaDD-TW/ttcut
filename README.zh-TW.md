@@ -241,6 +241,8 @@ python3 ttcut_v2_6.py match.tags.json match.MOV --dry-run      # 只印剪接表
 | `ttcut.bat` | Windows 啟動器，開中文版（見「快速上手」裡的 Windows 一節） |
 | `ttcut_EN.bat` | Windows 啟動器，開英文版 |
 
+`src/`、`tests/`、`build.py`、`CLAUDE.md` 是開發用的，執行時用不到。兩個語言版本都由 `src/ttcut.src.py` 產生。
+
 repo 裡的 `v2_2`、`v2_3` 是舊版，留著供參考，只要下載最新版就好。
 
 兩份已驗證計分、剪接規劃與統計數字完全一致。兩份都保留支援中日韓的字型，所以標記檔裡放中文選手名，在英文版一樣顯示正常。
